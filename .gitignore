@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+reports/
+*.db
+calls.jsonl
+*.pkl
+*.egg-info/
+build/
+dist/
+.claude/
+.DS_Store
+Thumbs.db
+.env
+.env.*

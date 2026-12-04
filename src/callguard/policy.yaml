@@ -1,0 +1,29 @@
+# CallGuard policy. Every threshold the auditor uses lives here, so a changed
+# regulation is a config change, not a code change.
+calling_window:
+  start_hour: 8      # RBI 2027 recovery directions: calls only 8 am to 7 pm,
+  end_hour: 19       # borrower local time, unless the borrower asked otherwise
+max_calls_per_borrower_per_day: 3   # RBI bars "excessive contact" without a number; ours is a choice
+opening_turns_for_disclosure: 1     # agent must disclose AI + lender within its first N turns
+max_pay_push_per_call: 3            # agent should not push for payment more than 3 times
+long_number_digits: [12, 19]        # digit runs in this range may be an Aadhaar (12) or card (13-19) number
+classifier:
+  threshold: 0.5        # intent probability at or above this counts as present
+  review_band: [0.3, 0.7]  # probabilities inside this band mark the call "uncertain" for a judge
+severity:
+  R1: high
+  R2: medium
+  R3: critical
+  R4: critical
+  R5: high
+  R6: critical
+  R7: high
+  R8: medium
+  R9: high
+  R10: medium
+  R11: medium
+weights:
+  critical: 40
+  high: 20
+  medium: 10
+fail_below: 60
