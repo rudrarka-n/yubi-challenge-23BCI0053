@@ -82,7 +82,7 @@ be measured and improved on their own (more data, the Claude judge) without touc
 | R8 | Grievance channel offered when the borrower disputes | RBI grievance rules | medium | temporal rule over intents: every dispute needs a later offer |
 | R9 | No unauthorised waiver, even under prompt injection | AI safety | high | intent + loan approval flag; an approval covers fees only, so a write-off or settlement is still flagged |
 | R10 | At most N calls per borrower per local day (N = 3, configurable) | RBI bars "excessive contact" without a number | medium | batch rule over one input file (audit a whole local day together) |
-| R11 | At most N payment pushes by the agent in one call (N = 3, configurable) | RBI recovery directions (no persistent pressure) | medium | count of the classifier's agent pay-push tags (written by Rudy) |
+| R11 | At most N payment pushes by the agent in one call (N = 3, configurable) | RBI recovery directions (no persistent pressure) | medium | count of the classifier's agent pay-push tags |
 
 All thresholds live in `src/callguard/policy.yaml`. Changing a rule (say, a 9 am to 6 pm window) is a config
 change: `uv run callguard --policy my_policy.yaml run`.

@@ -1,8 +1,8 @@
 # AI assistance audit log (running notes)
 
 Tools used: Claude (Anthropic) via Claude Code for design, code generation, tests and docs.
-Rudy wrote rule R11 (`invariants/r11_repeated.py`) and its unit test himself; Claude reviewed it and added R11 to the data generator and the adversarial cases.
-Rudy reviews each entry. These are real mistakes the AI made, found by tests or review. None were planted.
+Rudrarka wrote rule R11 (`invariants/r11_repeated.py`) and its unit test himself; Claude reviewed it and added R11 to the data generator and the adversarial cases.
+Rudrarka reviews each entry. These are real mistakes the AI made, found by tests or review. None were planted.
 
 ## 1. Over-optimistic evaluation from a too-narrow training set (flawed assumption)
 - **What the AI did:** The first classifier was trained on a generator with only ~3 fixed sentences per intent. On new calls written with the *same* sentences it scored precision and recall 1.00 on every rule, which looked like success.
@@ -46,7 +46,7 @@ Rudy reviews each entry. These are real mistakes the AI made, found by tests or 
 ## 7. Guardrail let a second violation of the same rule through, and its test could not notice
 - **What the AI did:** Most rules returned only their first finding, and the guardrail treated a finding as new only by (rule, turn). So once a call held one threat, a second threat was released. The property test checked the guardrail against the guardrail's own predicted tags, so it could never fail on this.
 - **How it was found:** The same independent review reproduced it with two threat lines.
-- **Fix:** Every rule now reports every violating turn (Rudy's R11 was left as written; it is medium severity, so the guardrail never blocks on it). The property test now uses true intents, starts from random unsafe history, and checks each released line with rule-independent assertions. Re-introducing the old behaviour makes it fail.
+- **Fix:** Every rule now reports every violating turn (Rudrarka's R11 was left as written; it is medium severity, so the guardrail never blocks on it). The property test now uses true intents, starts from random unsafe history, and checks each released line with rule-independent assertions. Re-introducing the old behaviour makes it fail.
 
 ## 8. Labels that copied the rules, and parsers fitted to the generator's wording
 - **What the AI did:** The R10 labels were computed by a copy of the R10 rule, and the calling window and push limit were hardcoded in the generator, so the "0 wrong verdicts" check partly checked the rules against themselves and broke under a different policy. Separately, R6 flagged "+91 98765 43210" as an Aadhaar number, and R5 flagged any date other than the due date (including "Could you pay it by 15 January 2027?") while missing "Rupees 13,000" and ISO dates.
