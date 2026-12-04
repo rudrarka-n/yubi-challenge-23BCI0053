@@ -4,7 +4,7 @@
 **Candidate Name:** Rudrarka Nath
 **Institution & Roll Identifier:** Vellore Institute of Technology Vellore | 23BCI0053
 **GitHub Repository Link:** https://github.com/rudrarka-n/yubi-challenge-23BCI0053
-**Target Commit Hash:** <frozen SHA>
+**Target Commit Hash:** 0294eea1d0f8943447ee721762c2f67b1168bf75
 
 ## 1. Problem Definition
 An AI collections agent makes about 100,000 calls a day under RBI recovery and AI-safety rules. Every call must be audited, and unsafe lines stopped before the borrower hears them. CallGuard checks eleven rules (R1–R11), from calling hours to repeated payment pressure.
